@@ -1,0 +1,50 @@
+{
+  "scenario_id": "multi-agent-machines.demo.v1",
+  "title": "Multi-agent across machines - distributed analysis workflow",
+  "description": "Two agents on different machines coordinate through AXME. Analyzer scans server logs for anomalies, summarizer produces a report. Durable state and automatic recovery across machine boundaries.",
+
+  "agents": [
+    {
+      "role": "analyzer",
+      "address": "analyzer-agent-demo",
+      "display_name": "Analyzer Agent",
+      "delivery_mode": "stream",
+      "create_if_missing": true
+    },
+    {
+      "role": "summarizer",
+      "address": "summarizer-agent-demo",
+      "display_name": "Summarizer Agent",
+      "delivery_mode": "stream",
+      "create_if_missing": true
+    }
+  ],
+
+  "workflow": {
+    "steps": [
+      {
+        "step_id": "analyze",
+        "tool_id": "tool.agent.task.v1",
+        "assigned_to": "analyzer",
+        "step_deadline_seconds": 120
+      },
+      {
+        "step_id": "summarize",
+        "tool_id": "tool.agent.task.v1",
+        "assigned_to": "summarizer",
+        "step_deadline_seconds": 120
+      }
+    ]
+  },
+
+  "intent": {
+    "type": "intent.analysis.multi_step.v1",
+    "payload": {
+      "job_id": "JOB-2026-0088",
+      "dataset": "server-logs-march",
+      "analysis_type": "anomaly_detection",
+      "time_range": "2026-03-01/2026-03-26"
+    },
+    "max_delivery_attempts": 3
+  }
+}
