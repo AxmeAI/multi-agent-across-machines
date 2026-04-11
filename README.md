@@ -5,7 +5,7 @@ LangGraph coordinates agents in one process. AXME coordinates them across machin
 LangGraph and CrewAI are great for multi-agent workflows, but they run in a single process on a single machine. What happens when your analyzer agent runs on a GPU server in us-east-1 and your summarizer agent runs on a CPU instance in eu-west-1? You end up building message queues, retry logic, state persistence, and failure recovery from scratch. AXME handles all of that.
 
 > **Alpha** - Built with [AXME](https://github.com/AxmeAI/axme) (AXP Intent Protocol).
-> [cloud.axme.ai](https://cloud.axme.ai) - [hello@axme.ai](mailto:hello@axme.ai)
+> [cloud.axme.ai](https://cloud.axme.ai) - [contact@axme.ai](mailto:contact@axme.ai)
 
 ---
 
